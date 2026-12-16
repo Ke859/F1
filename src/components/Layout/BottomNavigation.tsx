@@ -1,31 +1,41 @@
-import { useLocation, useNavigate } from 'react-router-dom';
 import { useState, useRef, useEffect } from 'react';
 
+type PageType = 'dashboard' | 'schedule' | 'drivers' | 'constructors' | 'results' | 'live' | 'news' | 'settings';
+
 const navigationItems = [
-  { path: '/', label: 'Inicio', icon: 'flag', exact: true },
-  { path: '/calendario', label: 'Calendario', icon: 'event' },
-  { path: '/pilotos', label: 'Pilotos', icon: 'emoji_people' },
-  { path: '/constructores', label: 'Equipos', icon: 'groups' },
-  { path: '/resultados', label: 'Resultados', icon: 'leaderboard' },
+  { page: 'dashboard' as PageType, label: 'Inicio', icon: 'flag' },
+  { page: 'schedule' as PageType, label: 'Calendario', icon: 'event' },
+  { page: 'drivers' as PageType, label: 'Pilotos', icon: 'emoji_people' },
+  { page: 'constructors' as PageType, label: 'Equipos', icon: 'groups' },
+  { page: 'results' as PageType, label: 'Resultados', icon: 'leaderboard' },
 ];
 
 const moreItems = [
-  { path: '/en-vivo', label: 'En Vivo', icon: 'timer' },
-  { path: '/noticias', label: 'Noticias', icon: 'newspaper' },
-  { path: '/configuracion', label: 'Ajustes', icon: 'settings' },
+  { page: 'live' as PageType, label: 'En Vivo', icon: 'timer' },
+  { page: 'news' as PageType, label: 'Noticias', icon: 'newspaper' },
+  { page: 'settings' as PageType, label: 'Ajustes', icon: 'settings' },
 ];
 
-export function BottomNavigation() {
-  const location = useLocation();
-  const navigate = useNavigate();
+const pageToPath: Record<PageType, string> = {
+  dashboard: '/',
+  schedule: '/calendario',
+  drivers: '/pilotos',
+  constructors: '/constructores',
+  results: '/resultados',
+  live: '/en-vivo',
+  news: '/noticias',
+  settings: '/configuracion',
+};
+
+interface BottomNavigationProps {
+  activePage: PageType;
+  onNavigate: (path: string) => void;
+}
+
+export function BottomNavigation({ activePage, onNavigate }: BottomNavigationProps) {
   const [isMoreOpen, setIsMoreOpen] = useState(false);
   const moreMenuRef = useRef<HTMLDivElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
-
-  const isActive = (path: string, exact: boolean = false) => {
-    if (exact) return location.pathname === path;
-    return location.pathname.startsWith(path) && path !== '/';
-  };
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -43,8 +53,12 @@ export function BottomNavigation() {
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, []);
 
+  const isActive = (page: PageType) => {
+    return activePage === page;
+  };
+
   const handleNavigate = (path: string) => {
-    navigate(path);
+    onNavigate(path);
     setIsMoreOpen(false);
   };
 
@@ -52,11 +66,11 @@ export function BottomNavigation() {
     <>
       <nav className="bottom-nav" role="navigation" aria-label="Navegación principal">
         {navigationItems.map((item, index) => {
-          const active = isActive(item.path, item.exact);
+          const active = isActive(item.page);
           return (
             <button
               key={index}
-              onClick={() => handleNavigate(item.path)}
+              onClick={() => handleNavigate(pageToPath[item.page])}
               className={`nav-item ${active ? 'nav-item--active' : ''}`}
               aria-current={active ? 'page' : undefined}
             >
@@ -90,11 +104,11 @@ export function BottomNavigation() {
         aria-label="Más opciones de navegación"
       >
         {moreItems.map((item, index) => {
-          const active = isActive(item.path);
+          const active = isActive(item.page);
           return (
             <button
               key={index}
-              onClick={() => handleNavigate(item.path)}
+              onClick={() => handleNavigate(pageToPath[item.page])}
               className="more-menu__item"
               role="menuitem"
               aria-current={active ? 'page' : undefined}

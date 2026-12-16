@@ -3,7 +3,7 @@ import { MainLayout } from '../components/Layout/MainLayout';
 export function NewsPage() {
   return (
     <MainLayout>
-      <div className="space-y-4 px-3 py-4">
+      <div className="space-y-4">
         <h2 className="text-heading font-bold text-primary flex items-center gap-2 animate-fade-in">
           <span className="material-symbols-outlined svg-20 text-accent-primary" aria-hidden="true">
             newspaper

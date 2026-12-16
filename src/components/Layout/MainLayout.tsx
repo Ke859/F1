@@ -1,5 +1,4 @@
 import { Outlet } from 'react-router-dom';
-import { BottomNavigation } from './BottomNavigation';
 
 export function MainLayout({ children }: { children?: React.ReactNode }) {
   return (
@@ -11,7 +10,7 @@ export function MainLayout({ children }: { children?: React.ReactNode }) {
               <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2" stroke="var(--accent-primary)" />
               <path d="M12 2v2M12 20v2M2 12h2M20 12h2" stroke="var(--accent-primary)" strokeWidth="3" />
             </svg>
-            <span className="text-heading font-bold tracking-tight text-primary">F1 Widget</span>
+            <span className="text-heading font-bold text-primary">F1 Widget</span>
           </div>
           <div className="hidden sm:flex items-center gap-4 text-caption text-muted">
             <span>Temporada 2026</span>
@@ -22,8 +21,6 @@ export function MainLayout({ children }: { children?: React.ReactNode }) {
       <main className="app-main app-main--with-nav">
         {children || <Outlet />}
       </main>
-
-      <BottomNavigation />
     </div>
   );
 }
