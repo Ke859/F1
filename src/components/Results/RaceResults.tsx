@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useRaceResults } from '../../hooks/useF1Data';
-import { Trophy, MapPin } from 'lucide-react';
 
 export function RaceResults() {
   const [season] = useState('2026');
@@ -10,7 +9,9 @@ export function RaceResults() {
   return (
     <div className="space-y-4">
       <h2 className="text-heading font-bold text-primary flex items-center gap-2 mb-4 animate-fade-in">
-        <Trophy className="w-5 h-5 text-podium-gold" aria-hidden="true" />
+        <span className="material-symbols-outlined svg-20 text-podium-gold" aria-hidden="true">
+          emoji_events
+        </span>
         Resultados
       </h2>
 
@@ -33,7 +34,9 @@ export function RaceResults() {
       {isError || !raceResult ? (
         <div className="card animate-fade-in">
           <div className="card__body text-center py-8">
-            <Trophy className="w-10 h-10 text-muted mx-auto mb-3" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-28 text-muted mx-auto mb-3" aria-hidden="true">
+              emoji_events
+            </span>
             <p className="text-body-sm text-muted">Sin datos de resultados disponibles.</p>
           </div>
         </div>
@@ -53,7 +56,9 @@ export function RaceResults() {
 
               {raceResult.race.Circuit && (
                 <div className="text-micro text-muted flex items-center gap-1">
-                  <MapPin className="w-3 h-3" aria-hidden="true" />
+                  <span className="material-symbols-outlined svg-16" aria-hidden="true">
+                    place
+                  </span>
                   {raceResult.race.Circuit.circuitName} • {raceResult.race.Circuit.Location.country}
                 </div>
               )}

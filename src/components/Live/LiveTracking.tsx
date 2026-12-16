@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { Timer } from 'lucide-react';
 import { f1Api } from '../../api/f1Client';
 
 interface Session {
@@ -65,7 +64,9 @@ export function LiveTracking() {
       <div className="card animate-fade-in">
         <div className="card__body text-center py-8">
           <div className="w-12 h-12 bg-tertiary rounded-full flex items-center justify-center mx-auto mb-4">
-            <Timer className="w-6 h-6 text-muted" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-24 text-muted" aria-hidden="true">
+              timer
+            </span>
           </div>
           <h3 className="text-subheading font-bold text-primary mb-1">No hay sesiones activas</h3>
           <p className="text-body-sm text-muted">
@@ -79,7 +80,9 @@ export function LiveTracking() {
   return (
     <div className="space-y-4">
       <h2 className="text-heading font-bold text-primary flex items-center gap-2 animate-fade-in">
-        <Timer className="w-5 h-5 text-accent-primary" aria-hidden="true" />
+        <span className="material-symbols-outlined svg-20 text-accent-primary" aria-hidden="true">
+          timer
+        </span>
         Seguimiento en Vivo
       </h2>
 

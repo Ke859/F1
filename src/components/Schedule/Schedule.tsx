@@ -1,7 +1,6 @@
 import { useState, useMemo } from 'react';
 import { useSeasonSchedule } from '../../hooks/useF1Data';
 import { formatColombiaDateTime } from '../../utils/dateUtils';
-import { Calendar as CalendarIcon, ChevronDown, ChevronUp, Clock, Flag } from 'lucide-react';
 
 type FilterType = 'all' | 'sprint' | 'tests';
 
@@ -28,13 +27,11 @@ export function Schedule() {
   // Filtrar carreras según el filtro activo
   const filteredSchedule = useMemo(() => {
     if (activeFilter === 'tests') {
-      // Para tests, mostramos solo pretemporada (si existe en los datos)
       return schedule.filter((race: any) => race.isTest === true);
     }
     if (activeFilter === 'sprint') {
       return schedule.filter((race: any) => race.Sprint || race.SprintQualifying);
     }
-    // all: todas menos tests
     return schedule.filter((race: any) => !race.isTest);
   }, [schedule, activeFilter]);
 
@@ -47,7 +44,9 @@ export function Schedule() {
       <div className="flex items-center justify-between animate-fade-in">
         <div className="flex items-center gap-2">
           <div className="w-9 h-9 rounded-xl bg-accent-primary flex items-center justify-center shrink-0">
-            <CalendarIcon className="w-5 h-5 text-white" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-24 text-white" aria-hidden="true">
+              event
+            </span>
           </div>
           <div className="flex flex-col min-w-0">
             <h2 className="text-heading font-bold text-primary">Calendario {selectedSeason}</h2>
@@ -124,7 +123,9 @@ export function Schedule() {
                 {nextRace.Circuit?.circuitName} · {formatColombiaDateTime(`${nextRace.date}T${nextRace.time}Z`).split(',')[0]}
               </p>
             </div>
-            <Flag className="w-5 h-5 text-accent-primary shrink-0" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-20 text-accent-primary shrink-0" aria-hidden="true">
+              flag
+            </span>
           </div>
 
           {/* Horarios clave */}
@@ -176,7 +177,9 @@ export function Schedule() {
         ) : isError || filteredSchedule.length === 0 ? (
           <div className="card animate-fade-in">
             <div className="card__body text-center py-8">
-              <CalendarIcon className="w-10 h-10 text-muted mx-auto mb-3" aria-hidden="true" />
+              <span className="material-symbols-outlined svg-28 text-muted mx-auto mb-3" aria-hidden="true">
+                event
+              </span>
               <p className="text-body-sm text-muted">
                 {activeFilter === 'sprint' ? 'No hay carreras Sprint en esta temporada' :
                  activeFilter === 'tests' ? 'No hay sesiones de pretemporada programadas' :
@@ -229,9 +232,13 @@ export function Schedule() {
                         </p>
                       </div>
                       {isExpanded ? (
-                        <ChevronUp className="w-4 h-4 text-muted" aria-hidden="true" />
+                        <span className="material-symbols-outlined svg-20 text-muted" aria-hidden="true">
+                          expand_less
+                        </span>
                       ) : (
-                        <ChevronDown className="w-4 h-4 text-muted" aria-hidden="true" />
+                        <span className="material-symbols-outlined svg-20 text-muted" aria-hidden="true">
+                          expand_more
+                        </span>
                       )}
                     </div>
                   </div>
@@ -260,7 +267,9 @@ export function Schedule() {
                             >
                               <span className="text-secondary font-medium">{s.name}</span>
                               <div className="flex items-center gap-1.5 text-micro text-muted font-mono tabular-nums">
-                                <Clock className="w-3.5 h-3.5 text-accent-primary/70" aria-hidden="true" />
+                                <span className="material-symbols-outlined svg-16 text-accent-primary/70" aria-hidden="true">
+                                  access_time
+                                </span>
                                 {formatColombiaDateTime(sessionUtc)}
                               </div>
                             </div>

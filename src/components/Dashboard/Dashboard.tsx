@@ -1,7 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useSeasonSchedule, useDriverStandings, useConstructorStandings, useLastRaceResult } from '../../hooks/useF1Data';
 import { getNextSession, getCountdown, formatColombiaDateTime } from '../../utils/dateUtils';
-import { Trophy, ShieldAlert, ChevronRight, Activity, Calendar, Newspaper, Timer } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
 
 export function Dashboard() {
@@ -38,7 +37,9 @@ export function Dashboard() {
         <div className="card card--elevated animate-fade-in stagger-1">
           <div className="card__header flex justify-between items-start">
             <span className="text-caption text-accent-primary flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-accent-primary animate-pulse" aria-hidden="true" />
+              <span className="material-symbols-outlined svg-20 text-accent-primary animate-pulse" aria-hidden="true">
+                radio
+              </span>
               Próximo Evento
             </span>
             <span className="text-micro text-muted bg-tertiary px-2 py-1 rounded-full border border-border-secondary">
@@ -56,14 +57,16 @@ export function Dashboard() {
           <div className="card__body p-0">
             <div className="bg-tertiary/50 border border-border-secondary rounded-xl p-4">
               <div className="text-caption text-muted mb-2 flex items-center gap-1.5">
-                <Timer className="w-3.5 h-3.5 text-accent-primary" aria-hidden="true" />
+                <span className="material-symbols-outlined svg-20 text-accent-primary" aria-hidden="true">
+                  timer
+                </span>
                 {nextSession.sessionType} (Hora Col)
               </div>
               <div className="text-xl font-bold text-primary mb-3">
                 {formatColombiaDateTime(`${nextSession.session.date}T${nextSession.session.time}Z`)}
               </div>
 
-              <div className="bg-bg-tertiary rounded-lg p-3 flex items-center justify-between border border-border-secondary">
+              <div className="bg-tertiary/50 rounded-lg p-3 flex items-center justify-between border border-border-secondary">
                 <span className="text-caption text-muted">Comienza en:</span>
                 <span className="tabular-nums font-bold text-accent-primary tracking-wider">
                   {countdown || 'Calculando...'}
@@ -77,13 +80,15 @@ export function Dashboard() {
             className="btn btn--primary btn--full btn--lg mt-4"
           >
             Ver Horarios Completos
-            <ChevronRight className="w-4 h-4" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-20" aria-hidden="true">chevron_right</span>
           </button>
         </div>
       ) : (
         <div className="card animate-fade-in stagger-1">
           <div className="card__body text-center py-8">
-            <Calendar className="w-10 h-10 text-muted mx-auto mb-3" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-28 text-muted mx-auto mb-3" aria-hidden="true">
+              event
+            </span>
             <h3 className="text-subheading font-semibold text-primary">Temporada en Espera</h3>
             <p className="text-body-sm text-muted mt-1">No hay sesiones activas o programadas inmediatamente.</p>
           </div>
@@ -99,7 +104,9 @@ export function Dashboard() {
         >
           <div className="card__header flex items-center justify-between">
             <span className="text-caption text-muted">Líder Pilotos</span>
-            <Trophy className="w-5 h-5 text-podium-gold" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-20 text-podium-gold" aria-hidden="true">
+              emoji_events
+            </span>
           </div>
           {leaderDriver ? (
             <div className="card__body">
@@ -128,7 +135,9 @@ export function Dashboard() {
         >
           <div className="card__header flex items-center justify-between">
             <span className="text-caption text-muted">Líder Equipos</span>
-            <ShieldAlert className="w-5 h-5 text-accent-primary" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-20 text-accent-primary" aria-hidden="true">
+              groups
+            </span>
           </div>
           {leaderConstructor ? (
             <div className="card__body">
@@ -156,7 +165,9 @@ export function Dashboard() {
         <div className="card card--elevated animate-fade-in stagger-4">
           <div className="card__header flex items-center justify-between">
             <span className="text-caption text-muted flex items-center gap-1.5">
-              <Activity className="w-3.5 h-3.5 text-accent-primary" aria-hidden="true" />
+              <span className="material-symbols-outlined svg-20 text-accent-primary" aria-hidden="true">
+                sports_motorsports
+              </span>
               Último Resultado
             </span>
             <span className="text-micro text-muted">Ronda {lastRaceData.race.round}</span>
@@ -214,7 +225,9 @@ export function Dashboard() {
           className="card card--elevated animate-fade-in stagger-5 p-4 flex items-center gap-3 text-left hover:border-focus transition cursor-pointer"
         >
           <div className="w-10 h-10 rounded-lg bg-accent-primary-dim flex items-center justify-center text-accent-primary">
-            <Timer className="w-5 h-5" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-24" aria-hidden="true">
+              timer
+            </span>
           </div>
           <div>
             <div className="text-body-sm font-bold text-primary">Centro En Vivo</div>
@@ -227,7 +240,9 @@ export function Dashboard() {
           className="card animate-fade-in stagger-5 p-4 flex items-center gap-3 text-left hover:border-focus transition cursor-pointer"
         >
           <div className="w-10 h-10 rounded-lg bg-tertiary flex items-center justify-center text-secondary">
-            <Newspaper className="w-5 h-5" aria-hidden="true" />
+            <span className="material-symbols-outlined svg-24" aria-hidden="true">
+              newspaper
+            </span>
           </div>
           <div>
             <div className="text-body-sm font-bold text-primary">Noticias F1</div>

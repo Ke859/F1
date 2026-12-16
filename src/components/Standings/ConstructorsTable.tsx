@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useConstructorStandings } from '../../hooks/useF1Data';
-import { MapPin } from 'lucide-react';
 
 export function ConstructorsTable() {
   const [season] = useState('2026');
@@ -9,7 +8,9 @@ export function ConstructorsTable() {
   return (
     <div className="space-y-4">
       <h2 className="text-heading font-bold text-primary flex items-center gap-2 mb-4 animate-fade-in">
-        <MapPin className="w-5 h-5 text-accent-primary" aria-hidden="true" />
+        <span className="material-symbols-outlined svg-20 text-accent-primary" aria-hidden="true">
+          groups
+        </span>
         Campeonato de Constructores 2026
       </h2>
 

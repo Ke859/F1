@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { useDriverStandings } from '../../hooks/useF1Data';
-import { Trophy } from 'lucide-react';
 
 export function DriversTable() {
   const [season] = useState('2026');
@@ -9,7 +8,9 @@ export function DriversTable() {
   return (
     <div className="space-y-4">
       <h2 className="text-heading font-bold text-primary flex items-center gap-2 mb-4 animate-fade-in">
-        <Trophy className="w-5 h-5 text-podium-gold" aria-hidden="true" />
+        <span className="material-symbols-outlined svg-20 text-podium-gold" aria-hidden="true">
+          emoji_events
+        </span>
         Campeonato de Pilotos 2026
       </h2>
 
