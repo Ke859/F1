@@ -1,5 +1,9 @@
 import { Dashboard } from '../components/Dashboard/Dashboard';
 
-export function DashboardPage() {
-  return <Dashboard />;
+interface DashboardPageProps {
+  navigate: (path: string) => void;
+}
+
+export function DashboardPage({ navigate }: DashboardPageProps) {
+  return <Dashboard navigate={navigate} />;
 }

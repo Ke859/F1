@@ -1,10 +1,12 @@
 import { useState, useEffect } from 'react';
 import { useSeasonSchedule, useDriverStandings, useConstructorStandings, useLastRaceResult } from '../../hooks/useF1Data';
 import { getNextSession, getCountdown, formatColombiaDateTime } from '../../utils/dateUtils';
-import { useNavigate } from 'react-router-dom';
 
-export function Dashboard() {
-  const navigate = useNavigate();
+interface DashboardProps {
+  navigate: (path: string) => void;
+}
+
+export function Dashboard({ navigate }: DashboardProps) {
   const [countdown, setCountdown] = useState<string>('');
 
   const { data: schedule = [] } = useSeasonSchedule('2026');

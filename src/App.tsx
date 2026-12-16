@@ -134,7 +134,7 @@ export function App() {
   const renderCurrentPage = () => {
     switch (currentPage) {
       case 'dashboard':
-        return <Dashboard />;
+        return <Dashboard navigate={navigate} />;
       case 'schedule':
         return <Schedule />;
       case 'drivers':
@@ -161,7 +161,7 @@ export function App() {
         return <ConfiguracionPage />;
       default:
         // Fallback ultra-seguro: siempre renderiza Dashboard
-        return <Dashboard />;
+        return <Dashboard navigate={navigate} />;
     }
   };
 
